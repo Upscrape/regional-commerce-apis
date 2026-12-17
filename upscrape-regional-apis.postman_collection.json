@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "Upscrape Regional Commerce, Grocery & Delivery APIs (Swiggy, Zomato, Tesco, Ocado, Flipkart, Talabat, Agoda)",
+    "description": "Official Postman Collection for Upscrape (https://upscrape.com) — real-time structured REST API & MCP server covering 80+ commerce, grocery, food delivery, travel, jobs, and social platforms. Transparent per-request pricing shown before execution; failed requests are free.\n\nDocs: https://upscrape.com/docs\nAPI Reference: https://upscrape.com/docs/api/execute\nMCP Endpoint: https://data.upscrape.com/mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://data.upscrape.com" },
+    { "key": "apiKey", "value": "YOUR_UPSCRAPE_API_KEY" }
+  ],
+  "item": [
+    {
+      "name": "Swiggy API — Search Restaurants & Menus (India)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"swiggy\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"biryani\", \"lat\": 12.9716, \"lng\": 77.5946 }\n}"
+        },
+        "description": "Real-time Swiggy API for restaurant listings, live menus, delivery ETA, and prices. Full docs: https://upscrape.com/scrapers/swiggy"
+      }
+    },
+    {
+      "name": "Zomato API — Restaurant Menus, Prices & Reviews (India)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"zomato\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"pizza\", \"city\": \"bengaluru\" }\n}"
+        },
+        "description": "Real-time Zomato API for restaurant discovery, structured menus, ratings, and reviews. Full docs: https://upscrape.com/scrapers/zomato"
+      }
+    },
+    {
+      "name": "Agoda API — Real-Time Hotel Pricing & Availability",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"agoda\",\n  \"action\": \"search\",\n  \"params\": { \"destination\": \"Singapore\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-17\" }\n}"
+        },
+        "description": "Real-time Agoda API for live hotel room prices, availability, and guest reviews. Full docs: https://upscrape.com/scrapers/agoda"
+      }
+    },
+    {
+      "name": "Talabat API — UAE & MENA Menus & Delivery Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"talabat\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"shawarma\", \"country\": \"ae\" }\n}"
+        },
+        "description": "Real-time Talabat API for UAE & MENA restaurant menus, prices, and grocery catalogs. Full docs: https://upscrape.com/scrapers/talabat"
+      }
+    },
+    {
+      "name": "Tesco API — UK Grocery Products, Prices & Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"tesco\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"organic milk\" }\n}"
+        },
+        "description": "Real-time Tesco API for UK supermarket product catalog, Clubcard prices, and availability. Full docs: https://upscrape.com/scrapers/tesco"
+      }
+    },
+    {
+      "name": "Ocado API — UK Grocery Catalog & Pricing",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"ocado\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"sourdough bread\" }\n}"
+        },
+        "description": "Real-time Ocado API for UK online grocery products, nutrition info, and live pricing. Full docs: https://upscrape.com/scrapers/ocado"
+      }
+    },
+    {
+      "name": "Flipkart API — Product Search, Sellers & Reviews (India)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"flipkart\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"wireless earbuds\" }\n}"
+        },
+        "description": "Real-time Flipkart API for India e-commerce product listings, live prices, seller info, and reviews. Full docs: https://upscrape.com/scrapers/flipkart"
+      }
+    },
+    {
+      "name": "Blinkit API — India Quick-Commerce Catalog & Live Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"blinkit\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"greek yogurt\", \"lat\": 28.4595, \"lng\": 77.0266 }\n}"
+        },
+        "description": "Real-time Blinkit API for hyperlocal quick-commerce inventory, MRP, and discounts. Full docs: https://upscrape.com/scrapers/blinkit"
+      }
+    },
+    {
+      "name": "Zepto API — Hyperlocal Grocery Prices & Availability",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"zepto\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"coffee\", \"lat\": 19.0760, \"lng\": 72.8777 }\n}"
+        },
+        "description": "Real-time Zepto API for instant grocery catalog and dark-store availability data. Full docs: https://upscrape.com/scrapers/zepto"
+      }
+    },
+    {
+      "name": "ZipRecruiter API — Live Job Listings & Salaries",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"ziprecruiter\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"data engineer\", \"location\": \"New York, NY\" }\n}"
+        },
+        "description": "Real-time ZipRecruiter API for structured job postings, employers, and salary ranges. Full docs: https://upscrape.com/scrapers/zip-recruiter"
+      }
+    },
+    {
+      "name": "IKEA API — Furniture Catalog, Pricing & Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"ikea\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"standing desk\", \"country\": \"us\" }\n}"
+        },
+        "description": "Real-time IKEA API for furniture specs, dimensions, pricing, and store stock. Full docs: https://upscrape.com/scrapers/ikea"
+      }
+    },
+    {
+      "name": "Sainsbury's, Asda, Lidl & Aldi APIs (UK/EU Grocery)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/v1/execute",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"sainsburys\",\n  \"action\": \"search\",\n  \"params\": { \"query\": \"oat milk\" }\n}"
+        },
+        "description": "Real-time UK & EU supermarket APIs covering Sainsbury's, Asda, Lidl, and Aldi. Full docs: https://upscrape.com/scrapers/sainsburys"
+      }
+    }
+  ]
+}
